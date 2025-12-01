@@ -36,3 +36,20 @@ if not model_mixtral or not model_gemini:
 else:
     logger.info(f"Modelo Mixtral cargado: {model_mixtral}")
     logger.info(f"Modelo Gemini cargado: {model_gemini}")
+
+# Crear cliente
+client = OpenRouterClient(api_key)
+
+# Crear app FastAPI
+app = FastAPI(
+    title="OpenRouter API con FastAPI",
+    version="1.0.0",
+    docs_url="/docs",
+    redoc_url="/redoc",
+)
+
+logger.info("Aplicación FastAPI inicializada.")
+
+# Inyectar router
+app.include_router(create_llm_router(client), prefix="/api", tags=["OpenRouter"])
+logger.info("Router /api correctamente montado.")
