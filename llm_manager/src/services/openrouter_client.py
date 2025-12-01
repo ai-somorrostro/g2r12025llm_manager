@@ -16,3 +16,35 @@ class OpenRouterClient:
             "Content-Type": "application/json"
         }
         logger.info("OpenRouterClient inicializado.")
+    
+    # ------------------------------
+    #   MIXTRAL 8x7B
+    # ------------------------------
+    def llm_mixtral(self, prompt: str) -> str:
+        model = os.getenv("LLM_MODEL_MIXTRAL")
+
+        logger.info(f"[Mixtral] Enviando prompt al modelo '{model}': {prompt}")
+
+        payload = {
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}]
+        }
+
+        try:
+            response = requests.post(
+                self.base_url,
+                headers=self.headers,
+                json=payload,
+                timeout=30
+            )
+            logger.info(f"[Mixtral] Status code recibido: {response.status_code}")
+            response.raise_for_status()
+
+            data = response.json()
+            resultado = data["choices"][0]["message"]["content"]
+            logger.info("[Mixtral] Respuesta recibida correctamente.")
+            return resultado
+
+        except Exception as e:
+            logger.exception("[Mixtral] Error")
+            return f"[Mixtral] Error: {e}"
