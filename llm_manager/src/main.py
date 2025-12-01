@@ -53,3 +53,9 @@ logger.info("Aplicación FastAPI inicializada.")
 # Inyectar router
 app.include_router(create_llm_router(client), prefix="/api", tags=["OpenRouter"])
 logger.info("Router /api correctamente montado.")
+
+if __name__ == "__main__":
+    import uvicorn
+    puerto = int(os.getenv("PUERTO"))
+    logger.info(f"Iniciando servidor en puerto {puerto}...")
+    uvicorn.run("main:app", host="0.0.0.0", port=puerto, reload=True)
