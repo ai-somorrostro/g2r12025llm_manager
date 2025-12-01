@@ -25,3 +25,14 @@ if not api_key:
     sys.exit()
 else:
     logger.info("API key cargada correctamente.")
+    
+# Cargar modelos
+model_mixtral = os.getenv("LLM_MODEL_MIXTRAL")
+model_gemini = os.getenv("LLM_MODEL_GEMINI")
+
+if not model_mixtral or not model_gemini:
+    logger.error("Debes definir LLM_MODEL_MIXTRAL y LLM_MODEL_GEMINI en tu .env.")
+    sys.exit()
+else:
+    logger.info(f"Modelo Mixtral cargado: {model_mixtral}")
+    logger.info(f"Modelo Gemini cargado: {model_gemini}")
