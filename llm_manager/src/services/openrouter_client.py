@@ -52,7 +52,7 @@ class OpenRouterClient:
     # ------------------------------
     #   QWEN 2.5
     # ------------------------------
-    def llm_gpt(self, prompt: str) -> str:
+    def llm_gemini(self, prompt: str) -> str:
         model = os.getenv("LLM_MODEL_GEMINI")
 
         logger.info(f"[Gemini] Enviando prompt al modelo '{model}': {prompt}")
