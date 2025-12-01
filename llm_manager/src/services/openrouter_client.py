@@ -50,7 +50,7 @@ class OpenRouterClient:
             return f"[Mixtral] Error: {e}"
     
     # ------------------------------
-    #   QWEN 2.5
+    #   GEMINI
     # ------------------------------
     def llm_gemini(self, prompt: str) -> str:
         model = os.getenv("LLM_MODEL_GEMINI")
