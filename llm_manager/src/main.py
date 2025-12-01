@@ -1,4 +1,3 @@
-# main.py
 import logging
 from fastapi import FastAPI
 from services.openrouter_client import OpenRouterClient
