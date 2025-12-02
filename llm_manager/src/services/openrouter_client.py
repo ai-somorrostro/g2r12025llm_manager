@@ -1,11 +1,14 @@
 import requests
 import os
 import logging
+import time
 from dotenv import load_dotenv
+from utils.metrics import Metrics
 
 load_dotenv() 
 
 logger = logging.getLogger("openrouter_client")
+metrics = Metrics()
 
 class OpenRouterClient:
     def __init__(self, api_key: str):
@@ -16,67 +19,35 @@ class OpenRouterClient:
             "Content-Type": "application/json"
         }
         logger.info("OpenRouterClient inicializado.")
-    
-    # ------------------------------
-    #   MIXTRAL 8x7B
-    # ------------------------------
+
+    def _call_model(self, model_env: str, prompt: str, model_name: str) -> str:
+        model = os.getenv(model_env)
+        metrics.log_request(model_name, prompt)
+        payload = {
+            "model": model,
+            "messages": [{"role": "user", "content": prompt}]
+        }
+
+        start = time.time()
+        try:
+            response = requests.post(self.base_url, headers=self.headers, json=payload, timeout=30)
+            response.raise_for_status()
+            data = response.json()
+            result = data["choices"][0]["message"]["content"]
+            tokens = data.get("usage", {}).get("total_tokens", len(result.split()))  # fallback
+            elapsed = time.time() - start
+            metrics.log_response(model_name, result, tokens, elapsed)
+            return result
+        except Exception as e:
+            logger.exception(f"[{model_name}] Error")
+            raise e
+
     def llm_mixtral(self, prompt: str) -> str:
-        model = os.getenv("LLM_MODEL_MIXTRAL")
-
-        logger.info(f"[Mixtral] Enviando prompt al modelo '{model}': {prompt}")
-
-        payload = {
-            "model": model,
-            "messages": [{"role": "user", "content": prompt}]
-        }
-
         try:
-            response = requests.post(
-                self.base_url,
-                headers=self.headers,
-                json=payload,
-                timeout=30
-            )
-            logger.info(f"[Mixtral] Status code recibido: {response.status_code}")
-            response.raise_for_status()
+            return self._call_model("LLM_MODEL_MIXTRAL", prompt, "Mixtral")
+        except Exception:
+            logger.warning("[Mixtral] Fallback a Gemini")
+            return self.llm_gemini(prompt)
 
-            data = response.json()
-            resultado = data["choices"][0]["message"]["content"]
-            logger.info("[Mixtral] Respuesta recibida correctamente.")
-            return resultado
-
-        except Exception as e:
-            logger.exception("[Mixtral] Error")
-            return f"[Mixtral] Error: {e}"
-    
-    # ------------------------------
-    #   GEMINI
-    # ------------------------------
     def llm_gemini(self, prompt: str) -> str:
-        model = os.getenv("LLM_MODEL_GEMINI")
-
-        logger.info(f"[Gemini] Enviando prompt al modelo '{model}': {prompt}")
-
-        payload = {
-            "model": model,
-            "messages": [{"role": "user", "content": prompt}]
-        }
-
-        try:
-            response = requests.post(
-                self.base_url,
-                headers=self.headers,
-                json=payload,
-                timeout=30
-            )
-            logger.info(f"[Gemini] Status code recibido: {response.status_code}")
-            response.raise_for_status()
-
-            data = response.json()
-            resultado = data["choices"][0]["message"]["content"]
-            logger.info("[Gemini] Respuesta recibida correctamente.")
-            return resultado
-
-        except Exception as e:
-            logger.exception("[Gemini] Error")
-            return f"[Gemini] Error: {e}"
+        return self._call_model("LLM_MODEL_GEMINI", prompt, "Gemini")
