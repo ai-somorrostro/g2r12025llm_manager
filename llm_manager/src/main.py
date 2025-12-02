@@ -10,55 +10,46 @@ from api.llm_api import create_llm_router
 from dotenv import load_dotenv
 
 # --------------------------
-# Configuración de logging
+# Logging
 # --------------------------
 log_formatter = logging.Formatter("%(asctime)s [%(levelname)s] %(name)s → %(message)s")
 logger = logging.getLogger("main")
 logger.setLevel(logging.INFO)
-
-# Evitar que se agreguen handlers duplicados si se recarga
 if not logger.handlers:
     console_handler = logging.StreamHandler(sys.stdout)
     console_handler.setFormatter(log_formatter)
     logger.addHandler(console_handler)
 
 # --------------------------
-# Cargar variables de entorno
+# Cargar .env
 # --------------------------
 load_dotenv()
 api_key = os.getenv("OPENROUTER_API_KEY")
 puerto = int(os.getenv("PUERTO", 8000))
 
 if not api_key:
-    logger.error("La variable de entorno OPENROUTER_API_KEY no está configurada.")
+    logger.error("OPENROUTER_API_KEY no configurada.")
     sys.exit()
 
 # Verificar modelos
 model_mixtral = os.getenv("LLM_MODEL_MIXTRAL")
 model_gemini = os.getenv("LLM_MODEL_GEMINI")
-
 if not model_mixtral or not model_gemini:
     logger.error("Debes definir LLM_MODEL_MIXTRAL y LLM_MODEL_GEMINI en tu .env.")
     sys.exit()
 
 # --------------------------
-# Crear cliente OpenRouter
+# Cliente OpenRouter
 # --------------------------
 client = OpenRouterClient(api_key)
 
 # --------------------------
-# Crear app FastAPI
+# FastAPI
 # --------------------------
-app = FastAPI(
-    title="OpenRouter API con FastAPI",
-    version="1.1.0",
-    docs_url="/docs",
-    redoc_url="/redoc",
-)
+app = FastAPI(title="OpenRouter API", version="1.1.0", docs_url="/docs", redoc_url="/redoc")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
-# --------------------------
-# Middleware para medir tiempo de requests
-# --------------------------
+# Middleware para medir tiempo
 @app.middleware("http")
 async def add_process_time_header(request: Request, call_next):
     start_time = time.time()
@@ -68,25 +59,17 @@ async def add_process_time_header(request: Request, call_next):
     logger.info(f"[Request] {request.method} {request.url.path} → {process_time:.2f}s")
     return response
 
-# --------------------------
 # Manejo global de excepciones
-# --------------------------
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
     logger.error(f"[Excepción] {exc}")
-    return JSONResponse(
-        status_code=500,
-        content={"detail": str(exc)},
-    )
+    return JSONResponse(status_code=500, content={"detail": str(exc)})
 
-# --------------------------
-# Montar router de LLM
-# --------------------------
+# Montar router
 app.include_router(create_llm_router(client), prefix="/api", tags=["OpenRouter"])
 
-# --------------------------
-# Ejecutar servidor con uvicorn
-# --------------------------
+
+# Ejecutar servidor
 if __name__ == "__main__":
     import uvicorn
     logger.info("API key cargada correctamente.")
