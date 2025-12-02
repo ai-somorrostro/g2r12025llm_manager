@@ -9,9 +9,9 @@ class LLMRequest(BaseModel):
 
 def create_llm_router(client):
     router = APIRouter()
-    
+
     # -------------------------
-    #   MIXTRAL ENDPOINT
+    # MIXTRAL
     # -------------------------
     @router.post("/mixtral")
     def llm_mixtral(req: LLMRequest):
@@ -19,13 +19,13 @@ def create_llm_router(client):
         try:
             response = client.llm_mixtral(req.prompt)
             logger.info("[Mixtral] Respuesta enviada correctamente.")
-            return {"model": "mixtral", "response": response}
+            return {"model": "Mixtral", "response": response}
         except Exception as e:
             logger.error(f"[Mixtral] Error: {e}")
             raise HTTPException(status_code=500, detail=str(e))
 
     # -------------------------
-    #   GEMINI ENDPOINT
+    # GEMINI
     # -------------------------
     @router.post("/gemini")
     def llm_gemini(req: LLMRequest):
