@@ -1,6 +1,6 @@
 # Api con Chatbots de Noticias con OpenRouter y FastAPI
 
-Este proyecto implementa un **chatbot de noticias** utilizando **FastAPI** y la API de **OpenRouter** para LLMs. Permite interactuar con diferentes modelos de lenguaje (Mixtral y Gemini) y es fácilmente extensible para usar múltiples fuentes de noticias en tiempo casi real.
+Este proyecto implementa un **chatbot de noticias** utilizando **FastAPI** y la API de **OpenRouter** para LLMs. Permite interactuar con diferentes modelos de lenguaje y es fácilmente extensible para usar múltiples fuentes de noticias en tiempo casi real.
 
 ---
 
