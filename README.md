@@ -20,14 +20,17 @@ Este proyecto implementa un **chatbot de noticias** utilizando **FastAPI** y la 
 
 1. Clonar el repositorio:
    ```bash
-   git clone https://github.com/tu-usuario/chatbot-noticias.git
-   cd chatbot-noticias
+   git clone git@github.com:ai-somorrostro/g2r12025llm_manager.git
+   cd g2r12025llm_manager/llm_manager
 
 2. Crear un archivo `.env` partiendo del archivo `.env_plantilla` con tus variables de entorno:
    ```env
    OPENROUTER_API_KEY=tu_api_key_aqui
    LLM_MODEL_MIXTRAL=mistralai/Mixtral-8x7B-Instruct
-   LLM_MODEL_CHATGPT=openai/gpt-3.5-turbo
+   LLM_MODEL_GEMINI=google/gemini-2.5-flash-preview-09-2025
+   LLM_MODEL_GPT35=openai/gpt-3.5-turbo
+   LLM_MODEL_MISTRAL=mistralai/mistral-7b-instruct
+   LLM_MODEL_LLAMA3=meta-llama/llama-3-8b-instruct
    PUERTO=8000
 
 3. Levanta la API con docker:
