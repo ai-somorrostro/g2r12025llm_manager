@@ -56,20 +56,20 @@ class OpenRouterClient:
     # Modelos existentes
     def llm_mixtral(self, prompt: str) -> str:
         model = os.getenv("LLM_MODEL_MIXTRAL")
-        logger.info(f"[Mixtral] Enviando prompt al modelo '{model}': {prompt}")
         return self._send_prompt(model, prompt, "Mixtral")
 
     def llm_gemini(self, prompt: str) -> str:
         model = os.getenv("LLM_MODEL_GEMINI")
-        logger.info(f"[Gemini] Enviando prompt al modelo '{model}': {prompt}")
         return self._send_prompt(model, prompt, "Gemini")
 
     def llm_gpt35(self, prompt: str) -> str:
         model = os.getenv("LLM_MODEL_GPT35")
-        logger.info(f"[GPT-3.5] Enviando prompt al modelo '{model}': {prompt}")
         return self._send_prompt(model, prompt, "GPT-3.5")
 
     def llm_mistral(self, prompt: str) -> str:
         model = os.getenv("LLM_MODEL_MISTRAL")
-        logger.info(f"[Mistral] Enviando prompt al modelo '{model}': {prompt}")
         return self._send_prompt(model, prompt, "Mistral")
+
+    def llm_llama3(self, prompt: str) -> str:
+        model = os.getenv("LLM_MODEL_LLAMA3")
+        return self._send_prompt(model, prompt, "LLaMA-3")

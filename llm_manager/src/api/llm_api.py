@@ -13,32 +13,35 @@ def create_llm_router(client):
     @router.post("/mixtral")
     def llm_mixtral(req: LLMRequest):
         try:
-            response = client.llm_mixtral(req.prompt)
-            return {"model": "Mixtral", "response": response}
+            return {"model": "Mixtral", "response": client.llm_mixtral(req.prompt)}
         except Exception as e:
             raise HTTPException(status_code=500, detail=str(e))
 
     @router.post("/gemini")
     def llm_gemini(req: LLMRequest):
         try:
-            response = client.llm_gemini(req.prompt)
-            return {"model": "Gemini", "response": response}
+            return {"model": "Gemini", "response": client.llm_gemini(req.prompt)}
         except Exception as e:
             raise HTTPException(status_code=500, detail=str(e))
 
     @router.post("/gpt35")
     def llm_gpt35(req: LLMRequest):
         try:
-            response = client.llm_gpt35(req.prompt)
-            return {"model": "GPT-3.5", "response": response}
+            return {"model": "GPT-3.5", "response": client.llm_gpt35(req.prompt)}
         except Exception as e:
             raise HTTPException(status_code=500, detail=str(e))
 
     @router.post("/mistral")
     def llm_mistral(req: LLMRequest):
         try:
-            response = client.llm_mistral(req.prompt)
-            return {"model": "Mistral", "response": response}
+            return {"model": "Mistral", "response": client.llm_mistral(req.prompt)}
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=str(e))
+
+    @router.post("/llama3")
+    def llm_llama3(req: LLMRequest):
+        try:
+            return {"model": "LLaMA-3", "response": client.llm_llama3(req.prompt)}
         except Exception as e:
             raise HTTPException(status_code=500, detail=str(e))
 

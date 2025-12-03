@@ -32,16 +32,17 @@ model_mixtral = os.getenv("LLM_MODEL_MIXTRAL")
 model_gemini = os.getenv("LLM_MODEL_GEMINI")
 model_gpt35 = os.getenv("LLM_MODEL_GPT35")
 model_mistral = os.getenv("LLM_MODEL_MISTRAL")
+model_llama3 = os.getenv("LLM_MODEL_LLAMA3")
 
-if not all([model_mixtral, model_gemini, model_gpt35, model_mistral]):
-    logger.error("Debes definir todos los modelos en tu .env: Mixtral, Gemini, GPT-3.5, Mistral.")
+if not all([model_mixtral, model_gemini, model_gpt35, model_mistral, model_llama3]):
+    logger.error("Debes definir todos los modelos en tu .env: Mixtral, Gemini, GPT-3.5, Mistral, LLaMA-3.")
     sys.exit()
 
 # Cliente OpenRouter
 client = OpenRouterClient(api_key)
 
 # FastAPI
-app = FastAPI(title="OpenRouter API", version="1.3.0", docs_url="/docs", redoc_url="/redoc")
+app = FastAPI(title="OpenRouter API", version="1.4.0", docs_url="/docs", redoc_url="/redoc")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 @app.middleware("http")
@@ -67,4 +68,5 @@ if __name__ == "__main__":
     logger.info(f"Modelo Gemini: {model_gemini}")
     logger.info(f"Modelo GPT-3.5: {model_gpt35}")
     logger.info(f"Modelo Mistral: {model_mistral}")
+    logger.info(f"Modelo LLaMA-3: {model_llama3}")
     uvicorn.run("main:app", host="0.0.0.0", port=puerto, reload=True, log_level="info")
