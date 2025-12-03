@@ -53,7 +53,7 @@ class OpenRouterClient:
             logger.exception(f"[{model_name}] Error")
             return f"[{model_name}] Error: {e}"
 
-    # Modelos
+    # Modelos existentes
     def llm_mixtral(self, prompt: str) -> str:
         model = os.getenv("LLM_MODEL_MIXTRAL")
         logger.info(f"[Mixtral] Enviando prompt al modelo '{model}': {prompt}")
@@ -68,3 +68,8 @@ class OpenRouterClient:
         model = os.getenv("LLM_MODEL_GPT35")
         logger.info(f"[GPT-3.5] Enviando prompt al modelo '{model}': {prompt}")
         return self._send_prompt(model, prompt, "GPT-3.5")
+
+    def llm_mistral(self, prompt: str) -> str:
+        model = os.getenv("LLM_MODEL_MISTRAL")
+        logger.info(f"[Mistral] Enviando prompt al modelo '{model}': {prompt}")
+        return self._send_prompt(model, prompt, "Mistral")

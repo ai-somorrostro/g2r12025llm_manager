@@ -34,4 +34,12 @@ def create_llm_router(client):
         except Exception as e:
             raise HTTPException(status_code=500, detail=str(e))
 
+    @router.post("/mistral")
+    def llm_mistral(req: LLMRequest):
+        try:
+            response = client.llm_mistral(req.prompt)
+            return {"model": "Mistral", "response": response}
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=str(e))
+
     return router
