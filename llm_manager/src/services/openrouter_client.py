@@ -1,4 +1,3 @@
-# services/openrouter_client.py
 import requests
 import os
 import logging
@@ -54,6 +53,7 @@ class OpenRouterClient:
             logger.exception(f"[{model_name}] Error")
             return f"[{model_name}] Error: {e}"
 
+    # Modelos
     def llm_mixtral(self, prompt: str) -> str:
         model = os.getenv("LLM_MODEL_MIXTRAL")
         logger.info(f"[Mixtral] Enviando prompt al modelo '{model}': {prompt}")
@@ -63,3 +63,8 @@ class OpenRouterClient:
         model = os.getenv("LLM_MODEL_GEMINI")
         logger.info(f"[Gemini] Enviando prompt al modelo '{model}': {prompt}")
         return self._send_prompt(model, prompt, "Gemini")
+
+    def llm_gpt35(self, prompt: str) -> str:
+        model = os.getenv("LLM_MODEL_GPT35")
+        logger.info(f"[GPT-3.5] Enviando prompt al modelo '{model}': {prompt}")
+        return self._send_prompt(model, prompt, "GPT-3.5")
