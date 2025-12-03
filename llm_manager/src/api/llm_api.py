@@ -10,32 +10,39 @@ class LLMRequest(BaseModel):
 def create_llm_router(client):
     router = APIRouter()
 
-    # -------------------------
-    # MIXTRAL
-    # -------------------------
     @router.post("/mixtral")
     def llm_mixtral(req: LLMRequest):
-        logger.info(f"[Mixtral] Petición recibida → prompt='{req.prompt}'")
         try:
-            response = client.llm_mixtral(req.prompt)
-            logger.info("[Mixtral] Respuesta enviada correctamente.")
-            return {"model": "Mixtral", "response": response}
+            return {"model": "Mixtral", "response": client.llm_mixtral(req.prompt)}
         except Exception as e:
-            logger.error(f"[Mixtral] Error: {e}")
             raise HTTPException(status_code=500, detail=str(e))
 
-    # -------------------------
-    # GEMINI
-    # -------------------------
     @router.post("/gemini")
     def llm_gemini(req: LLMRequest):
-        logger.info(f"[Gemini] Petición recibida → prompt='{req.prompt}'")
         try:
-            response = client.llm_gemini(req.prompt)
-            logger.info("[Gemini] Respuesta enviada correctamente.")
-            return {"model": "Gemini", "response": response}
+            return {"model": "Gemini", "response": client.llm_gemini(req.prompt)}
         except Exception as e:
-            logger.error(f"[Gemini] Error: {e}")
+            raise HTTPException(status_code=500, detail=str(e))
+
+    @router.post("/gpt35")
+    def llm_gpt35(req: LLMRequest):
+        try:
+            return {"model": "GPT-3.5", "response": client.llm_gpt35(req.prompt)}
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=str(e))
+
+    @router.post("/mistral")
+    def llm_mistral(req: LLMRequest):
+        try:
+            return {"model": "Mistral", "response": client.llm_mistral(req.prompt)}
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=str(e))
+
+    @router.post("/llama3")
+    def llm_llama3(req: LLMRequest):
+        try:
+            return {"model": "LLaMA-3", "response": client.llm_llama3(req.prompt)}
+        except Exception as e:
             raise HTTPException(status_code=500, detail=str(e))
 
     return router
