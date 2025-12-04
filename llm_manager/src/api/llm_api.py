@@ -1,12 +1,16 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 import logging
+import os
+from dotenv import load_dotenv
 from sentence_transformers import SentenceTransformer
+
+load_dotenv()
 
 logger = logging.getLogger("llm_api")
 
 # --- Modelo de embeddings ---
-model = SentenceTransformer("all-mpnet-base-v2")
+model = SentenceTransformer(os.getenv("EMBEDDING_MODEL"))
 
 # --- Request models ---
 class LLMRequest(BaseModel):

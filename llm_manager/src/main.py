@@ -39,10 +39,11 @@ model_gemini = os.getenv("LLM_MODEL_GEMINI")
 model_gpt35 = os.getenv("LLM_MODEL_GPT35")
 model_mistral = os.getenv("LLM_MODEL_MISTRAL")
 model_llama3 = os.getenv("LLM_MODEL_LLAMA3")
+model_embedding = os.getenv("EMBEDDING_MODEL")
 
-if not all([model_mixtral, model_gemini, model_gpt35, model_mistral, model_llama3]):
+if not all([model_mixtral, model_gemini, model_gpt35, model_mistral, model_llama3, model_embedding]):
     logger.error(
-        "Debes definir todos los modelos en tu .env: Mixtral, Gemini, GPT-3.5, Mistral, LLaMA-3."
+        "Debes definir todos los modelos en tu .env: Mixtral, Gemini, GPT-3.5, Mistral, LLaMA-3, Embedding."
     )
     sys.exit()
 
@@ -102,4 +103,5 @@ if __name__ == "__main__":
     logger.info(f"Modelo GPT-3.5: {model_gpt35}")
     logger.info(f"Modelo Mistral: {model_mistral}")
     logger.info(f"Modelo LLaMA-3: {model_llama3}")
+    logger.info(f"Modelo Embedding: {model_embedding}")
     uvicorn.run("main:app", host="0.0.0.0", port=puerto, reload=True, log_level="info")
