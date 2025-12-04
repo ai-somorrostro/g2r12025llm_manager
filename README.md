@@ -1,6 +1,6 @@
 # Api con Chatbots de Noticias con OpenRouter y FastAPI
 
-Este proyecto implementa un **chatbot de noticias** utilizando **FastAPI** y la API de **OpenRouter** para LLMs. Permite interactuar con diferentes modelos de lenguaje y es fácilmente extensible para usar múltiples fuentes de noticias en tiempo casi real.
+Este proyecto implementa una **API** utilizando **FastAPI** y la API de **OpenRouter** para LLMs, ademas de **Hugging Face** para el modelo de embedding. Permite interactuar con diferentes modelos de lenguaje y un modelo de embedding y es fácilmente extensible para usar múltiples fuentes de noticias en tiempo casi real.
 
 ---
 
@@ -30,7 +30,8 @@ Este proyecto implementa un **chatbot de noticias** utilizando **FastAPI** y la 
    LLM_MODEL_GEMINI=google/gemini-2.5-flash-preview-09-2025
    LLM_MODEL_GPT35=openai/gpt-3.5-turbo
    LLM_MODEL_MISTRAL=mistralai/mistral-7b-instruct
-   LLM_MODEL_LLAMA3=meta-llama/llama-3-8b-instruct
+   LLM_MODEL_LLAMA3=meta-llama/llama-3-8b-
+   EMBEDDING_MODEL=all-mpnet-base-v2
    PUERTO=8000
 
 3. Levanta la API con docker:
