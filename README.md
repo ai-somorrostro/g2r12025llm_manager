@@ -1,6 +1,6 @@
 # Api con Chatbots de Noticias con OpenRouter y FastAPI
 
-Este proyecto implementa una **API** utilizando **FastAPI** y la API de **OpenRouter** para LLMs, ademas de **Hugging Face** para el modelo de embedding. Permite interactuar con diferentes modelos de lenguaje y un modelo de embedding y es fácilmente extensible para usar múltiples fuentes de noticias en tiempo casi real.
+Este proyecto implementa una **API** utilizando **FastAPI** y la API de **OpenRouter** para LLMs, ademas de **Hugging Face** para los modelo de embedding. Permite interactuar con diferentes modelos de lenguaje y de embedding y es fácilmente extensible para usar múltiples fuentes de noticias en tiempo casi real.
 
 ---
 
@@ -9,7 +9,7 @@ Este proyecto implementa una **API** utilizando **FastAPI** y la API de **OpenRo
 - **Python 3.12+**
 - **FastAPI** → Framework para crear APIs REST rápidas.
 - **Requests** → Para llamar a la API de OpenRouter.
-- **OpenRouter** → Para acceder a modelos LLM como Mixtral y Gemini.
+- **OpenRouter** → Para acceder a los modelos.
 - **dotenv** → Para manejar variables de entorno.
 - **Uvicorn** → Servidor ASGI para correr la aplicación.
 - **Logging** → Registro de actividad de la aplicación.
@@ -32,6 +32,9 @@ Este proyecto implementa una **API** utilizando **FastAPI** y la API de **OpenRo
    LLM_MODEL_MISTRAL=mistralai/mistral-7b-instruct
    LLM_MODEL_LLAMA3=meta-llama/llama-3-8b-
    EMBEDDING_MODEL=all-mpnet-base-v2
+   EMBEDDING_MODEL2=jhgan/ko-sroberta-multitask
+   EMBEDDING_MODEL3=sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+   EMBEDDING_MODEL4=intfloat/multilingual-e5-base
    PUERTO=8000
 
 3. Levanta la API con docker:
